@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Targus EcoSmart Earth Day Giveaway — My Answer: A 🌍♻️</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#22C55E;--green-d:#16A34A;--green-l:#4ADE80;--leaf:#15803D;--earth:#3B82F6;--bg:#050F08;--card:#0A1A0F;--card-l:#102818;--white:#F0FFF4;--gray:#5A8A68;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 40%,#0A2010 0%,var(--bg) 70%);}
+
+  .hero-brand{position:relative;z-index:2;font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:3px;color:var(--gray);margin-bottom:.8rem;animation:fadeIn .8s ease .3s both;}
+  .hero h1{position:relative;z-index:2;font-size:clamp(2rem,6vw,3.2rem);font-weight:900;line-height:1.08;margin-bottom:.4rem;animation:slideUp .8s ease .5s both;}
+  .hero h1 .green{color:var(--green);}
+  .hero-sub{position:relative;z-index:2;font-size:.82rem;color:var(--gray);max-width:360px;line-height:1.6;margin:0 auto 1.5rem;animation:slideUp .8s ease .7s both;}
+
+  /* Big answer badge */
+  .answer-hero{position:relative;z-index:2;margin-bottom:1.5rem;animation:slideUp .8s ease .8s both;}
+  .answer-circle{width:100px;height:100px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:900;color:white;box-shadow:0 0 0 8px rgba(34,197,94,0.15),0 0 0 16px rgba(34,197,94,0.06),0 8px 30px rgba(34,197,94,0.2);}
+
+  .hero-badge{position:relative;z-index:2;font-size:.68rem;color:var(--green-l);font-weight:700;animation:fadeIn .8s ease 1s both;}
+  .scroll-cue{position:relative;z-index:2;color:rgba(255,255,255,0.12);font-size:.6rem;letter-spacing:1px;margin-top:1.2rem;animation:fadeIn .8s ease 1.2s both,bounce 2s ease-in-out infinite 2.5s;}
+  .scroll-cue span{display:block;margin-top:.3rem;font-size:1.2rem;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  .section{position:relative;z-index:1;padding:4rem 1.5rem;}
+  .section-inner{max-width:700px;margin:0 auto;}
+
+  .entry-section{background:var(--card);}
+  .entry-card{background:var(--card-l);border-radius:20px;padding:2.5rem 2rem;border:1px solid rgba(34,197,94,0.12);position:relative;overflow:hidden;}
+  .entry-card::before{content:'♻️';position:absolute;top:-5px;right:10px;font-size:7rem;opacity:.03;}
+  .entry-label{font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:.8rem;}
+  .entry-card h2{font-size:1.25rem;font-weight:800;margin-bottom:1rem;line-height:1.3;}
+  .entry-body{font-size:.82rem;line-height:1.8;color:var(--gray);}
+  .entry-body p{margin-bottom:1rem;}
+  .entry-body .hl{font-weight:700;color:var(--white);}
+  .entry-body .green{color:var(--green);font-weight:700;}
+
+  /* Options visual */
+  .options-section{background:var(--bg);}
+  .options-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .options{display:flex;flex-direction:column;gap:1rem;}
+  .option{display:flex;align-items:center;gap:1rem;border-radius:14px;padding:1.2rem;transition:transform .3s ease;}
+  .option.winner{background:rgba(34,197,94,0.1);border:2px solid var(--green);}
+  .option.other{background:var(--card);border:1px solid rgba(255,255,255,0.04);opacity:.5;}
+  .opt-letter{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;flex-shrink:0;}
+  .opt-letter.win{background:var(--green);color:white;}
+  .opt-letter.lose{background:rgba(255,255,255,0.05);color:var(--gray);}
+  .option h3{font-size:.85rem;font-weight:700;}
+  .option p{font-size:.65rem;color:var(--gray);}
+  .opt-tag{margin-left:auto;font-size:.6rem;font-weight:700;padding:.2rem .5rem;border-radius:4px;white-space:nowrap;}
+  .opt-tag.correct{background:rgba(34,197,94,0.15);color:var(--green);}
+
+  /* Why EcoSmart -->
+  .why-section{background:var(--card);}
+  .why-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .why-card{background:var(--bg);border:1px solid rgba(255,255,255,0.04);border-radius:14px;padding:1.1rem;transition:transform .3s ease,border-color .3s ease;}
+  .why-card:hover{transform:translateY(-4px);border-color:rgba(34,197,94,0.2);}
+  .why-emoji{font-size:1.2rem;margin-bottom:.4rem;display:block;}
+  .why-card h3{font-size:.74rem;font-weight:700;margin-bottom:.15rem;}
+  .why-card p{font-size:.62rem;color:var(--gray);line-height:1.5;}
+
+  /* Impact stats */
+  .stats-section{background:var(--bg);}
+  .stats-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .stat{background:var(--card);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:1.1rem;text-align:center;transition:transform .3s ease;}
+  .stat:hover{transform:translateY(-3px);}
+  .stat-val{font-family:'Space Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--green);}
+  .stat-label{font-size:.52rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-top:.15rem;}
+
+  .cta{background:linear-gradient(160deg,var(--bg),#0A1A0F 50%,rgba(34,197,94,0.06));text-align:center;padding:4rem 2rem;}
+  .cta-emoji{font-size:2.5rem;margin-bottom:1rem;}
+  .cta h2{font-size:clamp(1.3rem,4vw,1.7rem);font-weight:800;margin-bottom:.6rem;}
+  .cta p{color:var(--gray);max-width:380px;margin:0 auto 1.5rem;line-height:1.7;font-size:.78rem;}
+  .cta-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+  .ctag{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.18);color:var(--green);padding:.4rem 1rem;border-radius:6px;font-size:.66rem;font-weight:600;transition:all .3s ease;}
+  .ctag:hover{background:rgba(34,197,94,0.15);color:var(--white);}
+  .footer{background:#030805;text-align:center;padding:1.2rem;font-size:.5rem;color:rgba(34,197,94,0.12);}
+  .reveal{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media(max-width:500px){.section{padding:3rem 1.2rem;}.stats-grid{grid-template-columns:repeat(3,1fr);gap:.6rem;}.why-grid{grid-template-columns:1fr 1fr;gap:.7rem;}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-brand">TARGUS</div>
+  <h1>My Answer:<br><span class="green">Option A</span></h1>
+  <p class="hero-sub">Which EcoSmart® bag is made with the most recycled plastic bottles? I'm going with A.</p>
+  <div class="answer-hero">
+    <div class="answer-circle">A</div>
+  </div>
+  <div class="hero-badge">🌍 Earth Day Giveaway — Guess & Win</div>
+  <div class="scroll-cue">Why I chose A<span>↓</span></div>
+</section>
+
+<!-- Entry -->
+<section class="section entry-section">
+  <div class="section-inner">
+    <div class="entry-card reveal">
+      <div class="entry-label">My Answer & Why</div>
+      <h2>Option A — the bag that goes the furthest with the most recycled plastic bottles.</h2>
+      <div class="entry-body">
+        <p>Targus's EcoSmart® line is built on a simple promise: <span class="green">turn ocean-bound plastic into everyday carry</span>. Among the three options, Bag A stands out as the one using the most recycled bottles — making it the most sustainable choice in the lineup.</p>
+        <p>As someone who carries a <span class="hl">laptop bag every single day</span> for work, switching to an EcoSmart bag means my daily commute becomes a small act of environmental responsibility. That's <span class="green">passive planet-saving</span> — just by carrying my stuff.</p>
+        <p>Earth Day isn't one day. It's a mindset. And a Targus EcoSmart bag makes that mindset <span class="hl">tangible, daily, and practical</span>. 🌍</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Options visual -->
+<section class="section options-section">
+  <div class="section-inner">
+    <h2 class="reveal">The Three Options</h2>
+    <div class="options reveal">
+      <div class="option winner">
+        <div class="opt-letter win">A</div>
+        <div><h3>EcoSmart Bag A</h3><p>Made with the most recycled plastic bottles — goes the furthest for the planet</p></div>
+        <span class="opt-tag correct">✓ MY ANSWER</span>
+      </div>
+      <div class="option other">
+        <div class="opt-letter lose">B</div>
+        <div><h3>EcoSmart Bag B</h3><p>Recycled materials, but fewer bottles in the build</p></div>
+      </div>
+      <div class="option other">
+        <div class="opt-letter lose">C</div>
+        <div><h3>EcoSmart Bag C</h3><p>EcoSmart certified, standard recycled content</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why EcoSmart -->
+<section class="section why-section">
+  <div class="section-inner">
+    <h2 class="reveal">Why EcoSmart Matters</h2>
+    <div class="why-grid">
+      <div class="why-card reveal"><span class="why-emoji">♻️</span><h3>Recycled Plastic</h3><p>Turns ocean-bound bottles into durable, functional bags.</p></div>
+      <div class="why-card reveal"><span class="why-emoji">💼</span><h3>Daily Use Impact</h3><p>Every commute with an EcoSmart bag = passive planet saving.</p></div>
+      <div class="why-card reveal"><span class="why-emoji">🌊</span><h3>Ocean Cleanup</h3><p>Fewer bottles in the ocean, more utility in your hands.</p></div>
+      <div class="why-card reveal"><span class="why-emoji">🎒</span><h3>No Compromise</h3><p>Eco-friendly doesn't mean flimsy. Targus quality, green materials.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Impact stats -->
+<section class="section stats-section">
+  <div class="section-inner">
+    <h2 class="reveal">The EcoSmart Impact</h2>
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="stat-val">26+</div><div class="stat-label">Bottles Per Bag</div></div>
+      <div class="stat"><div class="stat-val">500M+</div><div class="stat-label">Bottles Diverted</div></div>
+      <div class="stat"><div class="stat-val">30+</div><div class="stat-label">Years of Targus</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-emoji">🌍♻️</div>
+  <h2>Option A — For the Planet</h2>
+  <p>A QA engineer who carries a laptop bag daily. Make it an EcoSmart one, and every commute becomes a small win for the planet. My answer is A, @targusap!</p>
+  <div class="cta-tags">
+    <span class="ctag">@targusap</span>
+    <span class="ctag">#Targus</span>
+    <span class="ctag">#EcoSmart</span>
+    <span class="ctag">#EarthDay</span>
+    <span class="ctag">#Giveaway</span>
+  </div>
+</section>
+
+<footer class="footer">Made with 🌍 for the Targus EcoSmart Earth Day Giveaway</footer>
+
+<script>
+const r=document.querySelectorAll('.reveal');
+const o=new IntersectionObserver(e=>{e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add('visible'),i*80);o.unobserve(el.target);}});},{threshold:.12});
+r.forEach(el=>o.observe(el));
+</script>
+</body>
+</html>
